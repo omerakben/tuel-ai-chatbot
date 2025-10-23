@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./chatbot-backend
+    env_file:
+      - ./chatbot-backend/.env.example
+    environment:
+      SECRET_KEY: change-me-in-prod
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./chatbot-frontend
+    env_file:
+      - ./chatbot-frontend/.env.local.example
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:8000/api/v1
+      NEXTAUTH_SECRET: development-secret
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

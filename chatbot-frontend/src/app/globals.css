@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+/* Base styles for consistent sizing */
+html {
+  font-size: 16px; /* Explicit base font size */
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: 1rem; /* 16px */
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-feature-settings:
+    "rlig" 1,
+    "calt" 1;
+}
+
+/* Container max-widths for better responsive design */
+.container {
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+/* Tailwind CSS v4 - Tuel AI Theme */
+:root {
+  /* Tuel AI Brand Colors - Enhanced for AI Innovation */
+  --color-tuel-primary: #0f172a; /* Deep Navy Blue - Professional & Bold */
+  --color-tuel-accent: #84cc16; /* Lime Green - Fresh & Innovative */
+  --color-tuel-gradient: linear-gradient(135deg, #0f172a 0%, #84cc16 100%);
+
+  /* Standard theme colors for shadcn/ui compatibility */
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+  --color-primary: var(--color-tuel-primary);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-tuel-accent);
+  --color-secondary-foreground: #0f172a;
+  --color-muted: #f8fafc;
+  --color-muted-foreground: #64748b;
+  --color-accent: var(--color-tuel-accent);
+  --color-accent-foreground: #0f172a;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e5e7eb;
+  --color-input: #f1f5f9;
+  --color-ring: var(--color-tuel-primary);
+
+  /* Border radius */
+  --radius: 0.5rem;
+}
+
+/* Dark mode overrides */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Tuel AI Dark Mode Colors - Enhanced */
+    --color-tuel-primary: #1e293b; /* Lighter navy for dark mode */
+    --color-tuel-accent: #a3e635; /* Brighter lime for contrast */
+    --color-tuel-gradient: linear-gradient(135deg, #1e293b 0%, #a3e635 100%);
+
+    --color-background: #0f172a;
+    --color-foreground: #f8fafc;
+    --color-card: #1e293b;
+    --color-card-foreground: #f8fafc;
+    --color-popover: #1e293b;
+    --color-popover-foreground: #f8fafc;
+    --color-primary: var(--color-tuel-primary);
+    --color-primary-foreground: #ffffff;
+    --color-secondary: var(--color-tuel-accent);
+    --color-secondary-foreground: #0f172a;
+    --color-muted: #1e293b;
+    --color-muted-foreground: #94a3b8;
+    --color-accent: var(--color-tuel-accent);
+    --color-accent-foreground: #0f172a;
+    --color-destructive: #ef4444;
+    --color-destructive-foreground: #f8fafc;
+    --color-border: #334155;
+    --color-input: #1e293b;
+    --color-ring: var(--color-tuel-primary);
+  }
+}
+
+/* Base styles */
+* {
+  border-color: var(--color-border);
+}
+
+/* Beautiful animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.8;
+    box-shadow: 0 0 20px rgba(115, 0, 10, 0.3);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 40px rgba(115, 0, 10, 0.5);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Animation delays */
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-tuel-gradient);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0f172a, #84cc16);
+}
+
+/* Enhanced gradient utilities */
+.bg-gradient-tuel {
+  background: var(--color-tuel-gradient);
+}
+
+.bg-gradient-tuel-hover:hover {
+  background: linear-gradient(135deg, #1e293b 0%, #65a30d 100%);
+}
+
+/* Enhanced button styles */
+.btn-primary {
+  background: var(--color-tuel-gradient);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1e293b 0%, #65a30d 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.2);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border-color: var(--color-tuel-primary);
+}
+
+/* Gradient text effects */
+.text-gradient-tuel {
+  background: var(--color-tuel-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Enhanced focus states */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-tuel-primary);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Pulse animation for notifications */
+@keyframes pulse-notification {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.pulse-notification {
+  animation: pulse-notification 2s ease-in-out infinite;
+}

@@ -1,0 +1,129 @@
+# === Python ===
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Linting
+.ruff_cache/
+
+# === Node.js / Frontend ===
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Next.js
+.next/
+out/
+.turbo/
+
+# Build outputs
+build/
+dist/
+*.tsbuildinfo
+
+# Testing
+test-results/
+playwright-report/
+coverage/
+
+# === Databases ===
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# === Environment & Secrets ===
+.env
+.env.local
+.env.production
+.env.*.local
+
+# === IDE / Editor ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.claude/
+.cursor/
+
+# === Logs ===
+*.log
+logs/
+server.log
+
+# === OS ===
+Thumbs.db
+.DS_Store
+
+# === Temporary / Cache ===
+tmp/
+temp/
+.cache/
+
+# === Development Documentation (should not be in production) ===
+CLAUDE.md
+DELETION_REPORT.md
+PERFORMANCE_OPTIMIZATIONS_COMPLETED.md
+PORTFOLIO_INTEGRATION.md
+PRODUCTION_CHECKLIST.md
+PROJECT_COMPLETION_SUMMARY.md
+SECURITY_FIXES_COMPLETED.md
+SHOWCASE_READINESS_REPORT.md
+AZURE_DEPLOYMENT_GUIDE.md
+OPTIMIZATION.md
+OPTIMIZATION_COMPLETE.md
+claudedocs/
+
+# === MCP Tools ===
+.playwright-mcp/
+
+# Keep example files
+!.env.example
+!.env.local.example

@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.7.3
+    hooks:
+      - id: ruff
+        args: ["check", "."]
+        additional_dependencies: []
+        files: ^chatbot-backend/
+  - repo: https://github.com/psf/black
+    rev: 24.10.0
+    hooks:
+      - id: black
+        files: ^chatbot-backend/
+  - repo: local
+    hooks:
+      - id: frontend-lint-staged
+        name: lint-staged (frontend)
+        entry: npm --prefix chatbot-frontend run lint-staged
+        language: system
+        pass_filenames: false
+        stages: [commit]

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environment": {
+      "value": "prod"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "appName": {
+      "value": "tuel-ai"
+    },
+    "postgresAdminUsername": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/{subscription-id}/resourceGroups/rg-tuel-ai-prod/providers/Microsoft.KeyVault/vaults/kv-tuel-ai-prod"
+        },
+        "secretName": "postgres-admin-username"
+      }
+    },
+    "postgresAdminPassword": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/{subscription-id}/resourceGroups/rg-tuel-ai-prod/providers/Microsoft.KeyVault/vaults/kv-tuel-ai-prod"
+        },
+        "secretName": "postgres-admin-password"
+      }
+    },
+    "encryptionKey": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/{subscription-id}/resourceGroups/rg-tuel-ai-prod/providers/Microsoft.KeyVault/vaults/kv-tuel-ai-prod"
+        },
+        "secretName": "ENCRYPTION-KEY"
+      }
+    },
+    "secretKey": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/{subscription-id}/resourceGroups/rg-tuel-ai-prod/providers/Microsoft.KeyVault/vaults/kv-tuel-ai-prod"
+        },
+        "secretName": "SECRET-KEY"
+      }
+    },
+    "customDomain": {
+      "value": "tuel.ai"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Production",
+        "Application": "Tuel AI Chatbot",
+        "ManagedBy": "Bicep",
+        "CostCenter": "Portfolio",
+        "Owner": "Omer Akben"
+      }
+    }
+  }
+}
